@@ -449,14 +449,6 @@ Tailwind 斷點系統
 
 ---
 
-## 📞 聯絡方式
-
-- **專案維護者**：Bank Of Taiwan Risk Management Team
-- **問題回報**：透過 [GitHub Issues](https://github.com/DunkLiao/RiskManagePrompts/issues)
-- **功能建議**：透過 [GitHub Discussions](https://github.com/DunkLiao/RiskManagePrompts/discussions)
-
----
-
 ## 🌟 致謝
 
 感謝所有為生成式 AI 在風險管理領域應用做出貢獻的研究者與實務工作者。
