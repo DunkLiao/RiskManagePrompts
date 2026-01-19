@@ -95,11 +95,19 @@
             border-radius: 0 0.75rem 0.75rem 0;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
+        .framework-detail b { color: var(--brand-red); }
+        .example-box {
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px dashed #DDD;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
     </style>
 </head>
 <body class="bg-gray-50">
 
-    <div id="toast" class="toast">提示詞已成功複製到剪貼簿！</div>
+    <div id="toast" class="toast">內容已成功複製！</div>
 
     <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -110,11 +118,11 @@
                     </div>
                     <div>
                         <span class="text-xl font-bold brand-red-text block leading-none">Bank Of Taiwan</span>
-                        <span class="text-xs text-gray-500">風險管理智能手冊 (80組全收錄)</span>
+                        <span class="text-xs text-gray-500">風險管理提示詞小寶典 (框架 + 80組提示詞)</span>
                     </div>
                 </div>
                 <div class="hidden md:flex space-x-4 text-sm font-medium">
-                    <span class="text-gray-400">旗艦更新：2026/01/18</span>
+                    <span class="text-gray-400">旗艦更新：2026/01/19</span>
                 </div>
             </div>
         </div>
@@ -131,7 +139,7 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         
-        <!-- 新增：前言與背景章節 -->
+        <!-- 前言與背景章節 -->
         <section class="intro-section mb-12">
             <h2 class="text-2xl font-bold brand-red-text mb-6 flex items-center">
                 <svg class="w-8 h-8 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -141,32 +149,30 @@
                 <div>
                     <h3 class="font-bold text-lg mb-3 border-b pb-2">1. 從計量到生成的範式轉移</h3>
                     <p class="mb-4">
-                        過去數十年間，銀行風險管理高度依賴傳統的「判別式 AI」(Discriminative AI)，如邏輯回歸、隨機森林等，擅長處理結構化數據進行 PD 預測或詐欺偵測。然而，銀行內海量的非結構化數據（如徵信報告文本、法律合約條款、輿情分析）在過去難以被量化利用。
+                        過去數十年間，銀行風險管理高度依賴傳統的「判別式 AI」(Discriminative AI)，如邏輯回歸、隨機森林等，擅長處理結構化數據。然而，銀行內海量的非結構化數據（如徵信文本、法律合約、輿情分析）在過去難以被量化利用。
                     </p>
                     <p>
-                        生成式 AI (Generative AI) 的介入，標誌著風險管理從單純的「計量」轉向「質化與量化並重」。大語言模型 (LLMs) 具備理解上下文與邏輯推理的能力，能將海量非結構化數據轉化為決策支持。
+                        生成式 AI (Generative AI) 的介入，標誌著風險管理從單純的「計量」轉向「質化與量化並重」。LLMs 具備理解上下文與推理能力，能將非結構化數據轉化為決策支持。
                     </p>
                 </div>
                 <div>
                     <h3 class="font-bold text-lg mb-3 border-b pb-2">2. 提示工程：人機協同的橋樑</h3>
                     <p class="mb-4">
-                        在生成式 AI 應用中，輸出質量取決於輸入指令的精準度，即「提示工程」(Prompt Engineering)。這不僅是技術寫作，更是將複雜的金融邏輯與監管規則 (如 Basel III, IFRS 9) 轉化為機器語言的工藝。
+                        提示工程 (Prompt Engineering) 不僅是技術寫作，更是將複雜的金融邏輯與監管規則轉化為機器語言的工藝。透過結構化框架（如 CO-STAR 或 RACE），能顯著提高 AI 輸出的專業度與穩定性。
                     </p>
                     <ul class="list-disc pl-5 space-y-2">
-                        <li><strong>角色設定 (Persona)：</strong> 定義 AI 的專業立場。</li>
-                        <li><strong>思維鏈 (Chain of Thought)：</strong> 強制展現邏輯推理步驟，降低幻覺。</li>
+                        <li><strong>專業框架：</strong> 提供結構化的思考路徑。</li>
+                        <li><strong>思維鏈 (CoT)：</strong> 強制展現邏輯推理步驟，降低幻覺。</li>
                         <li><strong>格式約束：</strong> 確保輸出符合系統對接或審計軌跡要求。</li>
                         <li><strong>檢索增強 (RAG)：</strong> 確保回答基於私有數據庫或法規文本。</li>
                     </ul>
                 </div>
             </div>
-            <div class="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-100 italic text-sm text-gray-600">
-                本指南旨在協助風控部門透過 80 組精心設計的提示詞，優化從風險識別、計量、監測到控制的全流程，確保準確性、即時性與可解釋性。
-            </div>
         </section>
 
         <!-- 分類導航 -->
         <div class="flex flex-wrap justify-center gap-3 mb-6">
+            <button onclick="switchTab('frameworks')" id="btn-frameworks" class="tab-btn px-6 py-2 rounded-lg border border-gray-300 bg-white text-gray-600 font-bold transition-all">提示詞框架</button>
             <button onclick="switchTab('credit')" id="btn-credit" class="tab-btn px-6 py-2 rounded-lg border border-gray-300 bg-white text-gray-600 font-bold transition-all">信用風險</button>
             <button onclick="switchTab('market')" id="btn-market" class="tab-btn px-6 py-2 rounded-lg border border-gray-300 bg-white text-gray-600 font-bold transition-all">市場風險</button>
             <button onclick="switchTab('op')" id="btn-op" class="tab-btn px-6 py-2 rounded-lg border border-gray-300 bg-white text-gray-600 font-bold transition-all">作業風險</button>
@@ -190,52 +196,79 @@
 
     <script>
         const promptsData = {
+            frameworks: [
+                {
+                    id: "F1", title: "CO-STAR 框架", scene: "全維度結構化應用", 
+                    content: "此框架由新加坡政府科技局（GovTech）推薦，強調透過六個維度來完善提示詞。<br><br><b>Context (背景)</b>：提供背景資訊。<br>範例：『我正在寫一封電子郵件給我的同事，感謝他們在專案上的協助。』<br><br><b>Objective (目標)</b>：明確說明任務。<br>範例：『請解釋什麼是俳句，而不僅僅是寫一首俳句。』<br><br><b>Style (風格)</b>：指定寫作風格或模仿對象。<br>範例：『請模仿一位職涯教練的風格，提供關於履歷撰寫的建議。』<br><br><b>Tone (語氣)</b>：設定回應的情緒。<br>範例：『請用幽默的語氣來起草這份演講稿。』<br><br><b>Audience (受眾)</b>：指定目標讀者。<br>範例：『請向6歲的兒童解釋什麼是領導力，使用他們能理解的例子。』<br><br><b>Response (回應)</b>：規定輸出格式與長度。<br>範例：『請將結果整理成表格，並依照出版年份排序。』", 
+                    output: "結構化全景指令", notes: "適合複雜、背景密集的風控審查任務"
+                },
+                {
+                    id: "F2", title: "RACE 框架", scene: "行銷與數據分析", 
+                    content: "此框架適合將提示詞結構化，特別是用於行銷或數據分析任務。<br><br><b>Role (角色)</b>：設定 AI 的身份。<br>範例：『你是一位 Google Analytics 認證的專家，熟悉 GA4 與 BigQuery。』<br><br><b>Action (行動)</b>：說明具體動作。<br>範例：『你的任務是檢查這個頻道分組數據表，並分析網站流量組成。』<br><br><b>Context (背景)</b>：提供細節或數據。<br>範例：『自然搜尋 4346、電子郵件 3630...』<br><br><b>Execute (執行)</b>：限制輸出方式。<br>範例：『以列點方式提供行銷人員增加流量的後續建議。』", 
+                    output: "行動導向指令", notes: "適合風控指標異動分析或數據解讀"
+                },
+                {
+                    id: "F3", title: "CREATE 框架", scene: "創意與詳細控制", 
+                    content: "此框架強調創意與詳細的輸出控制，適合內容創作。<br><br><b>Character (角色)</b>：<br>範例：『你是一位擁有 20 年經驗獲得米其林星級的專業主廚。』<br><br><b>Request (請求)</b>：<br>範例：『請僅使用我冰箱裡的現有食材，生成一份令人驚艷的食譜。』<br><br><b>Examples (範例)</b>：<br>範例：『請從 Marco Pierre White 或 Gordon Ramsey 等名廚汲取靈感。』<br><br><b>Adjustments (調整)</b>：<br>範例：『使用英制單位。在我提供食材前不要建議食譜，先詢問我有什麼。』<br><br><b>Type of Output (輸出類型)</b>：<br>範例：『寫成食譜，含標題、100字描述、清單及步驟。』<br><br><b>Extras (額外指令)</b>：<br>範例：『請解釋你的思考邏輯。』", 
+                    output: "高細膩度創作指令", notes: "適合編撰新型風險手冊或訓練教材"
+                },
+                {
+                    id: "F4", title: "RTF 與 CTF 框架", scene: "快速指令模式", 
+                    content: "<b>RTF (Role, Task, Format)</b>：<br>Role：我是一位哲學教授。<br>Task：為一年級班級總結康德的『絕對命令』。<br>Format：使用列點呈現。<br><br><b>CTF (Context, Task, Format)</b>：<br>Context：一個讀書會。<br>Task：準備一份簡報。<br>Format：以表格呈現。", 
+                    output: "精簡型指令對", notes: "適合日常簡單查詢與快速摘要任務"
+                },
+                {
+                    id: "F5", title: "微軟 Copilot 四標準", scene: "官方合規標準", 
+                    content: "微軟建議的提示詞結構包含以下要素。<br><br>範例任務：為修習輔助科技課程的大學部學生設計一個活動。<br><br><b>Goal (目標)</b>：設計一個課堂活動。<br><br><b>Context (背景)</b>：針對大學部學生，並需符合 ISTE 教育者標準 2.5.a。<br><br><b>Expectations (期望)</b>：活動時間為一小時，需包含有關輔助科技的資訊。<br><br><b>Source (來源)</b>：如有需要可附上參考資料。", 
+                    output: "標準化互動指令", notes: "微軟 Copilot 環境下的最佳實踐標竿"
+                }
+            ],
             credit: [
                 { id: "1.1", title: "企業授信：快速風險掃描", scene: "貸前初審", content: "你是商業銀行信用風險分析師。請根據我提供的(產業、公司簡介、近三年財報摘要、負債結構、主要客戶/供應商集中度、擔保品、授信用途)做貸前快速風險掃描。輸出：1. 3-5 個關鍵風險因子；2. 初步風險等級(低/中/高)與理由；3. 需要補件/追問的10個問題；4. 建議的風險緩釋措施。", output: "掃描報告+追問清單", notes: "要求可解釋性與分級管理" },
                 { id: "1.2", title: "個人信貸：還款能力檢核", scene: "零售審查", content: "你是零售金融信用風險審查員。請用我提供的收入型態、近12個月入帳、固定支出、現有貸款/卡循、家庭結構、資產、保險、工作年資,評估還款能力穩定度與可能的脆弱點。請輸出：1. 現金流摘要表；2. 3個最可能導致逾期的情境；3. 建議核貸條件與原因。", output: "脆弱點分析+核貸條件", notes: "結論需有依據可追溯" },
-                { id: "1.3", title: "徵信摘要：隱性負債識別", scene: "反詐與信用分析", content: "你是反詐與信用風險聯合分析師。請從以下文字(帳戶流水摘要/客服對話/申請人自述)中標註可能的借款壓力、資金周轉、代償、協商、催收訊號。輸出 JSON:{句子, 風險類別, 嚴重度1-5, 判斷依據},並給出整體判斷與需人工複核的點。", output: "JSON 風險標籤", notes: "混合規則與 LLM 提升召回" },
-                { id: "1.4", title: "內部評級：PD 變動因子", scene: "評級檢討", content: "你是信用模型與組合風險專家。根據(客戶評級歷史、財務比率趨勢、逾期/展期紀錄、產業景氣指標) 解釋評級/PD 變動的 Top 驅動因子,並提出 3 個可落地的預警指標+閾值(含理由與可能誤報來源)。", output: "驅動分析+預警閾值", notes: "關注評級遷徙邏輯" },
-                { id: "1.5", title: "擔保品：折扣與處分風險", scene: "估值管理", content: "你是擔保品風險專員。請依擔保品種類、估值來源、波動性、變現天期、集中度,提出折扣率建議(低/中/高三檔),並列出估值不確定性的主要來源與需要的控制措施(重估頻率、處分條款、margin call)。", output: "折扣建議+控制清單", notes: "考量 LTV 與 Haircut" },
-                { id: "1.6", title: "貸後監控：EWS 事件摘要", scene: "風險早期預警", content: "你是貸後監控人員。請將以下異常資料(逾期天數、授信動用率、財務比率、負面新聞、往來異常)整理成一頁式 EWS 事件卡：事件、觸發指標、可能原因、48小時內要做的5件事、建議升級層級。", output: "一頁式事件卡", notes: "即時性與分級管理" },
+                { id: "1.3", title: "徵信摘要：隱性負債識別", scene: "反詐與信用分析", content: "你是反詐與信用風險聯合分析師。請從以下文字標註可能的借款壓力、資金周轉、代償、協商、催收訊號。輸出 JSON:{句子, 風險類別, 嚴重度1-5, 判斷依據},並給出整體判斷與需人工複核的點。", output: "JSON 風險標籤", notes: "混合規則與 LLM 提升召回" },
+                { id: "1.4", title: "內部評級：PD 變動因子", scene: "評級檢討", content: "你是信用模型與組合風險專家。根據(客戶評級歷史、財務比率趨勢、逾期紀錄) 解釋評級/PD 變動的 Top 驅動因子,並提出 3 個可落地的預警指標+閾值。", output: "驅動分析+預警閾值", notes: "關注評級遷徙邏輯" },
+                { id: "1.5", title: "擔保品：折扣與處分風險", scene: "估值管理", content: "你是擔保品風險專員。請依擔保品種類、估值來源、波動性、變現天期,提出折扣率建議(低/中/高三檔),並列出重估頻率、處分條款、margin call控制措施。", output: "折扣建議+控制清單", notes: "考量 LTV 與 Haircut" },
+                { id: "1.6", title: "貸後監控：EWS 事件摘要", scene: "風險早期預警", content: "你是貸後監控人員。請將異常資料(逾期天數、動用率、財務比率、負面新聞)整理成一頁式 EWS 事件卡：事件、觸發指標、可能原因、建議升級層級。", output: "一頁式事件卡", notes: "即時性與分級管理" },
                 { id: "1.7", title: "條款設計：Covenant 建議", scene: "授信條款顧問", content: "你是授信條款顧問。根據此案風險,建議 6 條 covenant (財務/行為/資訊揭露),並為每條提供：監控資料來源、頻率、違反後的處置階梯。", output: "條款矩陣+處置階梯", notes: "落實到可執行之條款" },
-                { id: "1.8", title: "壓力測試：信用傳導情景", scene: "ICAAP 壓測", content: "你是信用風險壓力測試負責人。請用總經情境設計三個壓力情境(溫和/中度/嚴重),說明對 PD/LGD/ECL 的傳導路徑,並輸出管理建議(限額、定價、收縮策略)。", output: "傳導分析+管理建議", notes: "明確對資本影響" },
-                { id: "1.9", title: "IFRS 9：Stage 轉換證據", scene: "會計風險專家", content: "你是IFRS 9模型驗證專家。根據逾期、評級下調、重組、展延、財務困難、宏觀因子提出 Stage 判斷,並用『證據 - 結論』格式列出支持與反證,最後給出需要人工覆核的灰區。", output: "分類判斷+證據清單", notes: "具備稽核可追溯性" },
+                { id: "1.8", title: "壓力測試：信用傳導情景", scene: "ICAAP 壓測", content: "你是信用風險壓力測試負責人。請用總經情境設計三個壓力情景(溫和/中度/嚴重),說明對 PD/LGD/ECL 的傳導路徑,並輸出管理建議。", output: "傳導分析+管理建議", notes: "明確對資本影響" },
+                { id: "1.9", title: "IFRS 9：Stage 轉換證據", scene: "會計風險專家", content: "你是IFRS 9模型驗證專家。根據逾期、評級下調、重組提出 Stage 判斷,並用『證據 - 結論』格式列出支持與反證,最後給出需要人工覆核的灰區。", output: "分類判斷+證據清單", notes: "具備稽核可追溯性" },
                 { id: "1.10", title: "管理報告：三段式敘事", scene: "CRO 報告", content: "你是銀行信用風險經理。請把本月資料寫成管理層可讀摘要：1. 本月發生了什麼；2. 風險在哪裡；3. 我們要做什麼(含負責單位/時程)。", output: "一頁式管理摘要", notes: "針對風管會決策導向" },
-                { id: "1.11", title: "財務報表：智慧映射與標準化", scene: "數據預處理", content: "你是資深信貸分析師，精通 IFRS。請將客戶 PDF 財報中的原始科目映射至銀行標準模板，提取 2023 與 2024 年數值。請檢查會計勾稽關係（資產=負債+權益），標記異常科目並註明原始文件頁碼。", output: "標準化財務表格 (Markdown)", notes: "利用 LLM 零樣本分類能力" },
+                { id: "1.11", title: "財務報表：智慧映射與標準化", scene: "數據預處理", content: "你是資深信貸分析師，精通 IFRS。請將客戶 PDF 財報中的原始科目映射至銀行標準模板，提取 2023 與 2024 年數值。請檢查會計勾稽關係（資產=負債+權益）。", output: "標準化財務表格", notes: "利用 LLM 零樣本分類能力" },
                 { id: "1.12", title: "自動化信用備忘錄撰寫", scene: "審批流程優化", content: "你是大型企業風險經理。請綜合財務指標、行業研究及負面新聞，撰寫信用備忘錄中的『風險評估與緩釋』章節。需包含財務趨勢分析、SWOT 及具體的貸後管理 Covenant 建議。", output: "結構化備忘錄初稿", notes: "模組化生成策略" },
-                { id: "1.13", title: "早期預警：新聞與事件抽取", scene: "主動貸後管理", content: "你是貸後預警專員。請從輸入的新聞文本中過濾噪音，識別經營、法律、財務及聲譽風險類別的具體預警信號。評估對償債能力的影響（高/中/低）並分析事件間的因果關係。", output: "風險預警日報", notes: "情感分析與事件抽取" },
-                { id: "1.14", title: "基準分析：同業對比分析", scene: "競爭力評估", content: "你是行業研究員。請計算目標公司與三家主要競爭對手的毛利、淨利、DSO 及槓桿率。利用杜邦分析法拆解 ROE 差異，並針對異常值提出業務原因假設。", output: "深度財務基準報告", notes: "執行結構化分析框架" },
-                { id: "1.15", title: "貸款契約：條款審查與監控", scene: "法務合規", content: "你是銀行法務專家。請從長達數百頁的銀團貸款協議中，提取所有財務契約、限制性條款、交叉違約門檻及控制權變更條款。請標註原始條款編號與頁碼。", output: "監控規則庫清單", notes: "長文本信息抽取應用" },
-                { id: "1.16", title: "管理層討論：軟性資訊分析", scene: "行為金融風控", content: "你是法務會計師。請對比兩年 MD&A 文本，分析管理層語氣是否由確信轉為謹慎。識別新增風險因素及與財務數據不一致的樂觀陳述，偵測披露操縱跡跡象。", output: "語氣與披露偏離分析", notes: "偵測言行不一與粉飾太平" },
-                { id: "1.17", title: "壓力測試：合成數據生成", scene: "模型開發輔助", content: "你是數據科學家。請為零售餐飲業生成 50 筆在『滯脹』環境下的虛擬違約財務檔案。特徵需符合營收下滑、成本上升、現金流枯竭等邏輯，並確保會計恆等式成立。", output: "合成數據集 (JSON)", notes: "解決黑樣本稀缺問題" },
+                { id: "1.13", title: "早期預警：新聞與事件抽取", scene: "主動貸後管理", content: "你是貸後預警專員。請從輸入的新聞文本中過濾噪音，識別經營、法律、財務及聲譽風險。評估對償債能力的影響（高/中/低）並分析事件間的因果關係。", output: "風險預警日報", notes: "情感分析與事件抽取" },
+                { id: "1.14", title: "基準分析：同業對比分析", scene: "競爭力評估", content: "你是行業研究員。請計算目標公司與競爭對手的毛利、淨利、DSO 及槓桿率。利用杜邦分析法拆解 ROE 差異，並針對異常值提出業務原因假設。", output: "深度財務基準報告", notes: "執行結構化分析框架" },
+                { id: "1.15", title: "貸款契約：條款審查與監控", scene: "法務合規", content: "你是銀行法務專家。請從長達數百頁的合約中，提取所有財務契約、限制性條款、交叉違約門檻及控制權變更條款。請標註原始條款編號與頁碼。", output: "監控規則庫清單", notes: "長文本信息抽取應用" },
+                { id: "1.16", title: "管理層討論：軟性資訊分析", scene: "行為金融風控", content: "你是法務會計師。對比兩年 MD&A 文本，分析管理層語氣是否由確信轉為謹慎。識別新增風險因素及與財務數據不一致的樂觀陳述。", output: "語氣與披露偏離分析", notes: "偵測言行不一與粉飾太平" },
+                { id: "1.17", title: "壓力測試：合成數據生成", scene: "模型開發輔助", content: "你是數據科學家。請為零售餐飲業生成 50 筆在『滯脹』環境下的虛擬違約財務檔案。特徵需符合營收下滑、成本上升、現金流枯竭等邏輯。", output: "合成數據集 (JSON)", notes: "解決黑樣本稀缺問題" },
                 { id: "1.18", title: "評解釋性：信貸分級推論", scene: "可解釋 AI (XAI)", content: "你是信用審批官。請根據模型 SHAP 值及特徵貢獻度，為客戶生成一份專業且具建設性的婉拒信。解釋 DTI 過高及頻繁查詢徵信對風險評分的具體影響。", output: "審批說明+客戶婉拒信", notes: "滿足 GDPR 解釋權要求" },
-                { id: "1.19", title: "KYC：複雜股權與 UBO 識別", scene: "洗錢防制", content: "你是 KYC 專家。請從註冊文件與新聞中識別所有實體與關係。推斷最終受益人 (UBO)，並標記是否存在循環持股或交叉持股結構，輸出縮進式的層級結構圖。", output: "股權結構樹+風險標記", notes: "防範集團客戶集中度風險" },
-                { id: "1.20", title: "行業框架：特定風調清單", scene: "新興行業審查", content: "你是能源項目融資專家。請為『海上風電專案』設計特定盡職調查清單。需涵蓋技術建設風險（如施工窗口期）、監管補貼風險及長期運維成本風險，並說明問題揭示之具體風險點。", output: "專家級 DD 問題清單", notes: "快速構建專家系統知識" }
+                { id: "1.19", title: "KYC：複雜股權與 UBO 識別", scene: "洗錢防制", content: "你是 KYC 專家。請從註冊文件與新聞中識別所有實體與關係。推斷最終受益人 (UBO)，並標記是否存在循環持股結構，輸出縮進式的層級結構圖。", output: "股權結構樹+風險標記", notes: "防範集團客戶集中度風險" },
+                { id: "1.20", title: "行業框架：特定風調清單", scene: "新興行業審查", content: "你是能源項目融資專家。請為『海上風電專案』設計特定盡職調查清單。需涵蓋技術建設風險（如施工窗口期）、監管補貼風險及長期運維成本風險。", output: "專家級 DD 問題清單", notes: "快速構建專家系統知識" }
             ],
             market: [
-                { id: "2.1", title: "VaR/ES 超限：歸因分析", scene: "限額控管", content: "針對 VaR/ES 超限事件,請用部位、因子暴露、PnL分解、波動率變化做超限歸因：是部位變動、模型失效,或市場 regime shift? 輸出：歸因表、立即措施、是否調整限額建議。", output: "歸因分析表", notes: "判斷部位或模型因素" },
-                { id: "2.2", title: "PnL 解釋：風險因子拆解", scene: "產品控制", content: "請將交易簿 PnL 依風險因子(利率、利差、FX、Equity、Vol)拆解,指出主要貢獻因子、異常點、是否符合風險承擔意圖,並列出需與交易員確認的問題。", output: "PnL 分解報告", notes: "驗證風險承擔一致性" },
+                { id: "2.1", title: "VaR/ES 超限：歸因分析", scene: "限額控管", content: "針對 VaR/ES 超限事件,請用部位、因子暴露、PnL分解、波動率變化做超限歸因：是部位變動、模型失效,或市場 regime shift? 輸出：歸因表、立即措施。", output: "歸因分析表", notes: "判斷部位或模型因素" },
+                { id: "2.2", title: "PnL 解釋：風險因子拆解", scene: "產品控制", content: "請將交易簿 PnL 依風險因子(利率、利差、FX、Equity、Vol)拆解,指出主要貢獻因子、異常點,並列出需與交易員確認的問題。", output: "PnL 分解報告", notes: "驗證風險承擔一致性" },
                 { id: "2.3", title: "利率風險：曲線變動分析", scene: "IRRBB 管理", content: "請用平移、陡峭化、曲線扭曲評估對 NII 與 EVE 的敏感度,並指出最敏感 tenors 與可對沖工具。", output: "敏感度摘要", notes: "區分平移與扭曲情景" },
-                { id: "2.4", title: "FX 風險：跳空避險檢視", scene: "外匯風險", content: "請評估在匯率跳空 X% 情境下,我方 FX 部位、避險比率、自然避險是否足夠。輸出：曝險淨額、避險覆蓋、可能的 basis risk、建議調整。", output: "曝險評估", notes: "關注基差風險" },
+                { id: "2.4", title: "FX 風險：跳空避險檢視", scene: "外匯風險", content: "請評估在匯率跳空 X% 情境下,我方 FX 部位、避險比率、自然避險是否足夠。輸出：曝險淨額、避險覆蓋、可能的 basis risk。", output: "曝險評估", notes: "關注基差風險" },
                 { id: "2.5", title: "衍生品估值：XVA 不確定性", scene: "估值控制", content: "針對此衍生品,列出估值不確定性來源(曲線建構、波動面、相關性、XVA),並建議控制措施(獨立定價、調整儲備)。", output: "估值不確定性摘要", notes: "獨立定價驗證重點" },
                 { id: "2.6", title: "限額設計：雙軸設限架構", scene: "風控策略", content: "提出限額架構：VaR/止損/Greeks/名目本金等,並說明每種限額適用情境與盲點。", output: "限額規劃書", notes: "依產品與風險因子設計" },
                 { id: "2.7", title: "壓測：歷史事件傳導路徑", scene: "情景分析", content: "以歷史事件為參考,設計 3 個市場壓測情境,描述對各資產類別的傳導路徑與可能的二階效應(保證金、流動性折價)。", output: "情景傳導分析", notes: "考量二階效應影響" },
                 { id: "2.8", title: "流動性：大額平倉衝擊", scene: "深度評估", content: "評估大額平倉的市場衝擊與成本,輸出：建議分批策略與最壞情境損失範圍。", output: "衝擊評估報告", notes: "量化滑價與成本" },
                 { id: "2.9", title: "自動報表：變動原因提取", scene: "自動化撰寫", content: "將 VaR、敏感度、限額率的差異整理為『變動原因——影響——管理動作』三欄表,並寫 200 字摘要。", output: "差異分析表", notes: "強調管理動作影響" },
                 { id: "2.10", title: "新產品審查：市場風險面", scene: "二道審核", content: "產出：風險因子清單、最壞損失情境、對沖可行性、模型需求、日常監控指標、需納入的限額。", output: "風控審查清單", notes: "確立核准條件與限額" },
-                { id: "2.11", title: "壓測：宏觀情境生成", scene: "ICAAP 壓力測試", content: "你是 IMF 首席經濟學家。請設計一個『全球供應鏈斷裂導致長期滯脹』的情境。描述觸發事件、傳導路徑，並預測未來 4 個季度 GDP、CPI、原油及美債收益率的走勢。需進行邏輯檢查以確保相關性一致。", output: "情景敘事+變量預測表", notes: "將定性故事轉化為定量衝擊" },
-                { id: "2.12", title: "VaR 解釋：數據解讀與歸因", scene: "交易台決策支持", content: "你是市場風險分析師。今日 VaR 上升 500 萬，請結合市場背景（如那斯達克大跌）與歸因數據，區分『市場波動』與『主動增倉』的影響。特別分析新增科技股頭寸對現有組合相關性的加劇效應。", output: "VaR 變動解釋日報", notes: "提升數字報告的解釋深度" },
-                { id: "2.13", title: "情緒預警：新聞與波動率預測", scene: "宏觀策略", content: "你是量化策略師。請分析聯準會最新的會議紀要全文。評估『鷹鴿指數』，偵測政策立場是否發生邊際轉向（Pivot），並預測短期內債券市場（MOVE）與股市（VIX）的波動走勢。", output: "情緒指標與波動預測", notes: "將非結構化文本轉化為因子" },
-                { id: "2.14", title: "條款摘要：複雜衍生品 Payoff", scene: "操作風險控制", content: "你是結構化產品專家。請從 OTC 交易確認書中提取掛鉤標的、敲入/敲出價格及觀察頻率。請用自然語言模擬三種支付情境（高位、跌破、到期低位）下的損益，並識別發行人提前贖回等陷阱條款。", output: "參數提取+情境分析", notes: "防止理解偏差導致定價錯誤" },
-                { id: "2.15", title: "法規助手：FRTB 合規解讀", scene: "監管合規", content: "你是市場風險合規專家。請解答關於『剩餘風險附加 (RRAO)』的適用性問題。判斷香草互換與數字支付期權是否計提，並引用巴塞爾文本 MAR23.1 等具體段落作為依據。", output: "合規諮詢報告 (含引用)", notes: "典型的 RAG 應用場景" },
-                { id: "2.16", title: "算法風控：預警代碼審計", scene: "交易風控", content: "你是金融工程師。請為 Python 高頻交易策略編寫風控模塊。包含『肥手指檢查』（超過 ADV 5% 則拒絕）及『盤中熔斷機制』（虧損 10 萬即自動平倉）。需提供單元測試代碼。", output: "Python 風控模塊代碼", notes: "確保代碼邏輯在極端環境運作" },
-                { id: "2.17", title: "二階風險：相關性崩潰分析", scene: "組合管理", content: "你是資深投資組合經理。分析極端恐慌下，股債相關性由 -0.2 轉為 +0.6 的『股債雙殺』影響。特別評估對風險平價策略的打擊，並建議避險資產（如 VIX Call 或黃金）。", output: "相關性崩潰應對報告", notes: "跳出歷史數據的二階思考" },
-                { id: "2.18", title: "流動性危機：30 天演變腳本", scene: "危機應變演練", content: "你是 ALM 專家。設計一個聲譽受損引發的流動性危機 30 天腳本。分階段描述零售存款流失（Day 1-5）、機構撤資（Day 6-15）及評級下調觸發保證金（Day 16-30）的動態過程。", output: "危機演變與應急措施清單", notes: "將靜態指標轉化為動態過程" },
-                { id: "2.19", title: "調倉影響：邊際風險評估", scene: "交易前評估", content: "你是交易風險官。評估將 10% 國債轉移至新興市場高收益債的風險。分析對 Yield、久期及利差風險的改變，並特別指出新興市場在下跌情境下的流動性陷阱（Bid-Ask 擴大）。", output: "風險提示書 (邊際分析)", notes: "確保風險收益比合理" },
-                { id: "2.20", title: "晨報自動化：多源資訊匯總", scene: "高頻任務自動化", content: "你是財經編輯。整合昨日大盤漲跌、VIX 指數及主要頭條，撰寫市場風險晨報。指出波動異常資產及今日需關注的非農數據等事件，採用 Bullet Points 格式。", output: "每日市場風險晨報", notes: "自動化低難度高頻任務" }
+                { id: "2.11", title: "壓測：宏觀情境生成", scene: "ICAAP 壓力測試", content: "你是 IMF 首席經濟學家。設計一個『供應鏈斷裂導致長期滯脹』情境。描述傳導路徑，預測 GDP、CPI、原油走勢，確保邏輯符合經濟學原理。", output: "情景敘事+變量預測表", notes: "將定性故事轉化為定量衝擊" },
+                { id: "2.12", title: "VaR 解釋：數據解讀與歸因", scene: "交易台決策支持", content: "你是市場風險分析師。今日 VaR 上升 500 萬，結合市場背景與歸因數據，區分『市場波動』與『主動增倉』。特別分析新增頭寸與現有組合的相關性。", output: "VaR 變動解釋日報", notes: "提升數字報告的解釋深度" },
+                { id: "2.13", title: "情緒預警：新聞與波動率預測", scene: "宏觀策略", content: "你是量化策略師。分析聯準會最新會議紀要。評估『鷹鴿指數』，偵測政策立場是否發生邊際轉向，預測短期債券與股市波動走勢。", output: "情緒指標與波動預測", notes: "將非結構化文本轉化為因子" },
+                { id: "2.14", title: "條款摘要：複雜衍生品 Payoff", scene: "操作風險控制", content: "提取掛鉤標的、敲入/敲出價格及觀察頻率。用自然語言模擬三種支付情境（高位、跌破、到期低位）下的損益，識別隱藏陷阱條款。", output: "參數提取+情境分析", notes: "防止理解偏差導致定價錯誤" },
+                { id: "2.15", title: "法規助手：FRTB 合規解讀", scene: "監管合規", content: "你是 FRTB 合規專家。解答關於『剩餘風險附加 (RRAO)』適用性。判斷香草互換與數位支付期權是否計提，並引用巴塞爾文本 MAR23.1 等段落。", output: "合規諮詢報告 (含引用)", notes: "典型的 RAG 應用場景" },
+                { id: "2.16", title: "算法風控：預警代碼審計", scene: "交易風控", content: "編寫 Python 風控模塊。包含『肥手指檢查』（超過 ADV 5% 則拒絕）及『盤中熔斷機制』（虧損 10 萬即停止開倉）。需提供單元測試代碼。", output: "Python 風控模塊代碼", notes: "確保代碼邏輯在極端環境運作" },
+                { id: "2.17", title: "二階風險：相關性崩潰分析", scene: "組合管理", content: "分析極端恐慌下，股債相關性由 -0.2 轉為 +0.6 的『股債雙殺』影響。特別評估對風險平價策略的打擊，並建議對沖工具。", output: "相關性崩潰應對報告", notes: "跳出歷史數據的二階思考" },
+                { id: "2.18", title: "流動性危機：30 天演變腳本", scene: "危機應變演練", content: "設計一個聲譽受損引發的流動性危機 30 天腳本。分階段描述零售存款流失、機構撤資及評級下調觸發保證金的動態過程。", output: "危機演變與應急措施", notes: "將靜態指標轉化為動態過程" },
+                { id: "2.19", title: "調倉影響：邊際風險評估", scene: "交易前評估", content: "評估將 10% 國債轉移至新興市場高收益債的風險。分析對 Yield、久期及利差風險的改變，特別指出流動性陷阱（Bid-Ask 擴大）。", output: "風險提示書 (邊際分析)", notes: "確保風險收益比合理" },
+                { id: "2.20", title: "晨報自動化：多源資訊匯總", scene: "高頻任務自動化", content: "整合昨日大盤漲跌、VIX 指數及主要頭條，撰寫市場風險晨報。指出波動異常資產及今日需關注的關鍵數據。", output: "每日市場風險晨報", notes: "自動化低難度高頻任務" }
             ],
             op: [
-                { id: "3.1", title: "ORX 快篩：事件嚴重度分級", scene: "事件管理", content: "根據事件描述判斷類型、嚴重度(1-5)、是否需通報監理與內部升級,並列出 24 小時內必做事項。", output: "分級判定+行動清單", notes: "明確通報門檻與升級路徑" },
+                { id: "3.1", title: "ORX 快篩：事件嚴重度分級", scene: "事件管理", content: "根據事件描述判斷類型、嚴重度(1-5)、是否需通報監理,並列出 24 小時內必做事項。", output: "分級判定+行動清單", notes: "明確通報門檻與升級路徑" },
                 { id: "3.2", title: "根因分析 (RCA)：5 Whys 法", scene: "內控整改", content: "用 5 Whys 對事件做根因分析,指出人/流程/系統因素;列出現有控制失效原因及改善建議。", output: "RCA 報告矩陣", notes: "深挖制度與流程缺陷" },
                 { id: "3.3", title: "RCSA：風險控制自我評估", scene: "流程盤點", content: "把此流程(步驟、角色)轉成風險控制矩陣：每步風險、固有風險等級、剩餘風險、KRI 指標。", output: "風險控制矩陣 (RCM)", notes: "識別流程斷點與 KRI" },
                 { id: "3.4", title: "KRI 設計：定義與預警閾值", scene: "風險監控", content: "針對流程設計 8 個 KRI,定義公式、頻率、紅黃綠閾值及觸發後的行動 playbook。", output: "KRI 規格表", notes: "確保可量測且可預警" },
@@ -245,38 +278,38 @@
                 { id: "3.8", title: "合規文字：個資與敏感資訊", scene: "文本審核", content: "在生成結論前,檢查是否包含個資、歧視性描述、缺乏依據;若有則停止並提示合規風險。", output: "合規檢查結論", notes: "前置於 AI 推理之防護" },
                 { id: "3.9", title: "損失資料：驅動與治理建議", scene: "資料分析", content: "將損失事件依原因分類,找出 Top 5 損失驅動與趨勢,提出控制強化或系統改造建議。", output: "趨勢分析+治理建議", notes: "找出季節性與系統性因素" },
                 { id: "3.10", title: "稽核發現：CAP 品質覆核", scene: "二道防線", content: "檢查整改計畫是否具備明確根因、可驗證交付物、負責人。輸出缺口清單與改寫建議。", output: "CAP 品控報告", notes: "確保整改具備可驗證性" },
-                { id: "3.11", title: "RCSA：跨境匯款流程自動生成", scene: "風險自評自動化", content: "你是作業風險專家。為『跨境匯款業務』進行 RCSA 設計。識別 5 個主要風險（如制裁名單遺漏、重複付款），並為每個風險建議一個預防性（系統校驗）與一個偵測性控制（對帳報告）。", output: "標準 RCSA 表格初稿", notes: "降低業務部門參與門檻" },
-                { id: "3.12", title: "損失分類：Basel 目錄映射", scene: "監管數據上報", content: "你是 Basel 合規專員。將事件（如理財經理挪用客戶資金）分類至 7 大損失事件類別。判斷是內部詐欺還是 CPBP，確定二級細分屬性，並分析反映出的職務分離失效等控制缺陷。", output: "分類決策與缺陷分析", notes: "確保全行數據上報一致性" },
-                { id: "3.13", title: "AML：SAR 可疑交易敘事撰寫", scene: "反洗錢調查", content: "你是金融犯罪調查專家。根據 X 貿易公司（快進快出、多筆大額整數匯款、無納稅紀錄）的數據，撰寫 SAR 敘事部分。需涵蓋介紹、資金流向描述、分析可疑性及結論，確保 5W1H 要素齊全。", output: "SAR 敘事部分草案", notes: "大幅提升調查員報告效率" },
-                { id: "3.14", title: "網路安全：事件分級與響應", scene: "SOC 運維", content: "你是 SOC 分析師。分析 SQL 注入攻擊日誌，根據 NIST 框架評估其影響與急迫性。給出分級結果（高/中/低）及行動建議（如 IP 加入黑名單、檢查掃描意圖）。", output: "資安事件分析報告", notes: "緩解警報疲勞與快速 triage" },
-                { id: "3.15", title: "供應商風險：SOC 2 報告摘要", scene: "TPRM 審核", content: "你是供應商風險審計師。分析供應商提供的 SOC 2 報告。提取『保留意見』與『控制測試失敗』事項，評估其對本行數據備份與數據安全的具體影響，並列出整改要求。", output: "供應商缺陷評估摘要", notes: "快速定位冗長報告中的風險點" },
-                { id: "3.16", title: "法規變更：政策差距分析 (Gap)", scene: "法規落地", content: "你是合規顧問。對比新法規（如 DORA）與本行現行政策。識別缺失（如通報時限 4h vs 24h）及定義差異，並生成具體的政策修訂建議措辭。", output: "差距分析 (Gap Analysis)", notes: "顯著降低合規檢查人力成本" },
-                { id: "3.17", title: "KRI 選擇：資料保護流程建議", scene: "風險量化", content: "你是風險專家。為『私銀客戶資料保護』推薦 3 個 KRI（如非工作時間查詢占比）。解釋選擇原因及其與數據洩露的相關性，並建議 Amber/Red 閾值設定邏輯。", output: "KRI 推薦書與邏輯說明", notes: "避免指標無效或過多" },
-                { id: "3.18", title: "內部稽核：控制測試腳本 (Test)", scene: "稽核程序設計", content: "你是稽核師。針對『超過 100 萬美元付款須 CFO 審批』，編寫測試程序。包含樣本選擇方法、詳細測試步驟（系統日誌、時間戳記核對）及失敗定義（事後補批）。", output: "審計測試腳本 (Script)", notes: "標準化程序確保執行質量" },
-                { id: "3.19", title: "紅隊演練：人臉識別詐欺情境", scene: "反詐策略", content: "你是專業紅隊測試員。針對人臉識別登入，構思 3 種攻擊場景（Deepfake、高清照片注入）。描述具體攻擊路徑並建議防禦措施（如活體檢測、反光檢測）。", output: "對抗性生成報告", notes: "用 AI 知識防禦 AI 驅動詐欺" },
-                { id: "3.20", title: "危機溝通：APP 當機公告撰寫", scene: "業務連續性 (BCP)", content: "你是危機處理專家。針對手機 APP 當機 2 小時且需 4 小時修復的情境，撰寫社群公告。語氣需誠懇透明，告知恢復時間並安撫資金安全，同時提供網銀替代方案。", output: "危機溝通社群文案", notes: "降低聲譽風險與快速響應" }
+                { id: "3.11", title: "RCSA：跨境匯款流程生成", scene: "風險自評自動化", content: "為『跨境匯款業務』進行 RCSA 設計。識別 5 個主要風險，建議預防性（系統校驗）與偵測性控制（對帳報告）。", output: "標準 RCSA 表格初稿", notes: "降低業務部門參與門檻" },
+                { id: "3.12", title: "損失分類：Basel 目錄映射", scene: "監管數據上報", content: "將事件分類至 7 大損失類別。判斷是內部詐欺還是 CPBP，確定二級細分屬性，分析控制缺陷。", output: "分類決策與缺陷分析", notes: "確保全行數據上報一致性" },
+                { id: "3.13", title: "AML：SAR 可疑交易敘事", scene: "反洗錢調查", content: "根據 X 貿易公司異常行為，撰寫 SAR 敘事部分。需涵蓋介紹、資金流向描述、分析及結論，要素齊全。", output: "SAR 敘事部分草案", notes: "大幅提升調查員報告效率" },
+                { id: "3.14", title: "網路安全：事件分級與響應", scene: "SOC運維", content: "分析 SQL 注入攻擊日誌，根據 NIST 框架評估影響與急迫性。給出分級結果及行動建議。", output: "資安事件分析報告", notes: "緩解警報疲勞與快速 triage" },
+                { id: "3.15", title: "供應商風險：SOC 2 摘要", scene: "TPRM 審核", content: "分析供應商 SOC 2 報告。提取『保留意見』與『控制測試失敗』事項，評估對本行資料安全的影響。", output: "供應商缺陷評估摘要", notes: "快速定位冗長報告中的風險點" },
+                { id: "3.16", title: "法規變更：政策差距分析", scene: "法規落地", content: "對比新法規（如 DORA）與本行現行政策。識別缺失及定義差異，生成具體的政策修訂建議。", output: "差距分析 (Gap Analysis)", notes: "顯著降低合規檢查人力成本" },
+                { id: "3.17", title: "KRI 選擇：資料保護建議", scene: "風險量化", content: "為『私銀客戶資料保護』推薦 3 個 KRI（如非工作時間查詢占比）。解釋選擇原因及其與數據洩露的相關性。", output: "KRI 推薦書與邏輯", notes: "避免指標無效或過多" },
+                { id: "3.18", title: "內部稽核：控制測試腳本", scene: "稽核程序設計", content: "針對『大額付款須 CFO 審核』編寫測試程序。包含樣本選擇、詳細測試步驟（系統日誌核對）及失敗定義。", output: "審計測試腳本", notes: "標準化程序確保執行質量" },
+                { id: "3.19", title: "紅隊演練：人臉識別詐欺", scene: "反詐策略", content: "針對人臉識別登入，構思 3 種攻擊場景（Deepfake 等）。描述攻擊路徑並建議防禦措施。", output: "對抗性生成報告", notes: "用 AI 知識防禦 AI 驅動詐欺" },
+                { id: "3.20", title: "危機溝通：當機公告撰寫", scene: "業務連續性", content: "針對 APP 當機情境撰寫社群公告。語氣需誠懇透明，告知恢復時間並安撫資金安全。", output: "危機溝通社群文案", notes: "降低聲譽風險與快速響應" }
             ],
             comp: [
-                { id: "4.1", title: "風險總覽：跨風險管理訊息", scene: "CRO 辦公室", content: "整合信用/市場/作業風險指標,輸出 5 個重要訊號、3 個跨風險關聯及需升級風管會的建議。", output: "綜合風險摘要", notes: "跨風險關聯性分析" },
-                { id: "4.2", title: "風險地圖：機率×影響×可控性", scene: "ERM 顧問", content: "把風險清單做成熱區：機率、影響、可控性,並給每個風險指標、觸發點與對策。", output: "3D 熱力圖建議", notes: "包含可控性維度" },
-                { id: "4.3", title: "桌上演練：危機情景腳本設計", scene: "應變演練", content: "以資安+市場波動+擠兌謠言設計 2 小時桌上演練腳本,包含時間線 inject、各單位任務及決策點。", output: "演練腳本+任務書", notes: "跨部門聯動應變" },
-                { id: "4.4", title: "ICAAP：資本適足與假設揭露", scene: "資本規劃", content: "說明風險如何轉化為資本需求：關鍵假設、敏感度、壓測結果;用『假設-結果-限制』揭露不確定性。", output: "資本需求敘述", notes: "揭露假設之不確定性" },
-                { id: "4.5", title: "新業務：跨風險審查清單", scene: "新產品委員會", content: "產出跨風險審查清單：信用、市場、作業資安、AML、聲譽。輸出嚴重度、控制及責任單位表格。", output: "Go/No-Go 建議表", notes: "跨域審核全視角" },
-                { id: "4.6", title: "連鎖效應：傳導路徑分析", scene: "跨風險分析", content: "以利率急升為起點,畫出傳導路徑：市場→流動性→信用→作業→聲譽。描述觸發條件與對應指標。", output: "傳導路徑圖譜", notes: "打破風險孤島" },
-                { id: "4.7", title: "聲譽風險：新聞輿情與聲明", scene: "危機溝通", content: "根據事實產出：風險分級、三段式對外聲明、24/72 小時行動清單及後續強化方向。", output: "危機溝通手冊", notes: "透明溝通與行動並重" },
-                { id: "4.8", title: "金融犯罪：案件路由與分級", scene: "AML 中台", content: "根據告警命中、交易鏈、KYC 分級：凍結/EDD/一般調查。提供疑點摘要與補件清單。", output: "案件分流建議", notes: "平衡風險與誤報" },
-                { id: "4.9", title: "數位資產：新型態產品風控", scene: "創新風險負責人", content: "針對代幣化方案列出：AML 鏈上追蹤、流動性擠兌、資安私鑰管理、跨境法規。輸出風險控制表格。", output: "MVP 風險邊界文件", notes: "關注鏈上追蹤與資安" },
-                { id: "4.10", title: "董事會報告：一頁式決策單", scene: "CRO 簡報", content: "整理本期重點：3 個最重要風險、3 個已採行動、3 個需董事會決策事項及主要限制。", output: "決策導向報告", notes: "明確決策路徑與限制" },
-                { id: "4.11", title: "風險偏好：氣候風險 RAS 定性", scene: "風險文化定錨", content: "你是 CRO。起草一份『氣候風險』偏好聲開。需表達支持綠色轉型但嚴控高污染融資的立場，並定義環保違規企業的零容忍領域，語氣需前瞻且審慎。", output: "風險偏好聲明 (RAS)", notes: "將戰略意圖轉化為風險語言" },
-                { id: "4.12", title: "ICAAP：報告執行摘要撰寫", scene: "高管匯報", content: "你是資本管理主管。根據壓力測試結果撰寫 ICAAP 執行摘要。明確結論（資本是否充足）、消耗驅動因素（RWA 增長）及未來的資本補充計畫。", output: "ICAAP 執行摘要 (Executive Summary)", notes: "將計量結果轉化為戰略敘事" },
-                { id: "4.13", title: "董事會：儀表板數據解讀註釋", scene: "治理溝通", content: "你是風險顧問。針對董事會儀表板中的 NPL 上升趨勢圖撰寫解讀。分析房地產下行原因、與同業對比情況，並列出加大核銷等具體行動建議。", output: "董事會解讀註釋", notes: "提升董事會數據解讀效率" },
-                { id: "4.14", title: "監管掃描：Basel III 最終版影響", scene: "地平線掃描", content: "你是監管事務專家。分析『Basel III 最終版』對房貸權重 (LTV) 分段變化的影響。評估對本行資本充足率的潛在正/負衝擊，協助提前佈局合規策略。", output: "監管變更影響分析", notes: "典型的地平線掃描應用" },
-                { id: "4.15", title: "氣候風險：2050 淨零轉型情境", scene: "ESG 風險分析", content: "你是 ESG 分析師。分析『2050 淨零排放』政策對燃油車供應鏈客戶的衝擊。需涵蓋碳稅成本、電動車替代效應及擱淺資產識別，填補傳統風控盲區。", output: "轉型風險情境報告", notes: "跨學科推理（科學+金融）" },
-                { id: "4.16", title: "聲譽輿情：社交媒體綜合分析", scene: "品牌風險管理", content: "你是品牌經理。整合輸入的社交媒體評論，生成聲譽日報。分析負面情緒佔比、投訴集中點（如 APP 體驗），並建議是否需要公關即時干預。", output: "聲譽風險輿情日報", notes: "防微杜漸與即時干預" },
-                { id: "4.17", title: "模型風險：數據質量評估文檔", scene: "模型驗證", content: "你是模型驗證分析師。撰寫驗證報告中的『數據質量評估』章節。描述缺失值、異常值處理方法（如 Winsorization），並得出數據可用性結論。", output: "模型驗證標準文檔 (部分)", notes: "減輕驗證人員文檔工作負擔" },
-                { id: "4.18", title: "地緣政治：貿易戰關稅傳導", scene: "宏觀風險分析", content: "你是地緣政治專家。分析貿易戰關稅提升情境下，對『電子製造業』客戶的傳導效應。區分直接衝擊（成本）與間接衝擊（供應鏈重組），結合微觀與宏觀分析。", output: "地緣政治傳導分析報告", notes: "分析非線性衝擊路徑" },
-                { id: "4.19", title: "戰略風險：AI 理財競爭兵棋推演", scene: "競爭策略模擬", content: "你是戰略規劃師。模擬對手推出『零手續費 AI 理財』的衝擊。預測客戶流失、手續費收入侵蝕風險，並提出差異化競爭與應對策略。", output: "戰略兵棋推演報告", notes: "利用博弈論量化競爭風險" },
-                { id: "4.20", title: "綜合績效：分行風險評分卡解讀", scene: "管理溝通自動化", content: "你是 ERM 主管。針對某分行風險評分下降，撰寫改進通知函。明確分數變化、具體扣分原因（如逾期率上升）及整改計畫提交要求。", output: "管理改進通知函 (自動生成)", notes: "自動化中後台管理溝通" }
+                { id: "4.1", title: "風險總覽：跨風險整合訊息", scene: "CRO 辦公室", content: "整合信用/市場/作業風險指標,輸出 5 個重要訊號、3 個跨風險關聯及建議決策。", output: "綜合風險摘要", notes: "跨風險關聯性分析" },
+                { id: "4.2", title: "風險地圖：機率/影響/可控", scene: "ERM 顧問", content: "把風險清單做成熱區：機率、影響、可控性,並給每個風險指標、觸發點與對策。", output: "3D 熱力圖建議", notes: "包含可控性維度" },
+                { id: "4.3", title: "桌上演練：危機腳本設計", scene: "應變演練", content: "以資安+市場波動+擠兌設計演練腳本,包含時間線 inject、各單位任務及決策點。", output: "演練腳本+任務書", notes: "跨部門聯動應變" },
+                { id: "4.4", title: "ICAAP：資本適足與不確定", scene: "資本規劃", content: "說明風險如何轉化為資本需求。用『假設-結果-限制』格式揭露模型與數據的不確定性。", output: "資本需求敘述", notes: "揭露假設之不確定性" },
+                { id: "4.5", title: "新業務：跨風險審查清單", scene: "新產品委員會", content: "產出跨風險審查清單：信用、市場、資安、AML、聲譽。輸出嚴重度、控制及責任單位表格。", output: "Go/No-Go 建議表", notes: "跨域審核全視角" },
+                { id: "4.6", title: "連鎖效應：傳導路徑分析", scene: "跨風險分析", content: "以利率急升為起點,畫出傳導路徑：市場→流動性→信用→作業→聲譽。描述觸發條件與指標。", output: "傳導路徑圖譜", notes: "打破風險孤島" },
+                { id: "4.7", title: "聲譽風險：危機溝通與聲明", scene: "危機處理", content: "根據事實產出：風險分級、對外聲明、行動清單及後續強化方向。", output: "危機溝通手冊", notes: "透明溝通與行動並重" },
+                { id: "4.8", title: "金融犯罪：案件路由分級", scene: "AML 中台", content: "根據告警、交易鏈分級：凍結/EDD/一般調查。提供疑點摘要與補件清單。", output: "案件分流建議", notes: "平衡風險與誤報" },
+                { id: "4.9", title: "數位資產：新型態產品風控", scene: "創新風險", content: "針對代幣化方案列出：AML 鏈上追蹤、流動性擠兌、資安私鑰管理、跨境法規。", output: "數位資產風控文件", notes: "關注鏈上追蹤與資安" },
+                { id: "4.10", title: "董事會報告：決策導向單", scene: "CRO 簡報", content: "整理本期重點：3 個最重要風險、3 個已採行動、3 個需董事會決策事項。", output: "一頁式決策單", notes: "明確決策路徑與限制" },
+                { id: "4.11", title: "風險偏好：氣候風險 RAS", scene: "風險文化", content: "你是 CRO。起草一份『氣候風險』偏好聲明。表達支持綠色轉型但嚴控高污染融資的立場。", output: "風險偏好聲明 (RAS)", notes: "將戰略意圖轉化為風險語言" },
+                { id: "4.12", title: "ICAAP：執行摘要撰寫", scene: "高管匯報", content: "撰寫 ICAAP 執行摘要。明確結論（資本是否充足）、消耗驅動因素及未來的資本補充計畫。", output: "ICAAP 執行摘要", notes: "將計量結果轉化為戰略敘事" },
+                { id: "4.13", title: "數據解讀：儀表板註釋", scene: "治理溝通", content: "針對 NPL 上升趨勢圖撰寫解讀。分析原因、同業對比情況，並列出具體行動建議。", output: "董事會解讀註釋", notes: "提升數據解讀效率" },
+                { id: "4.14", title: "監管掃描：Basel III 影響", scene: "合規地平線", content: "分析『Basel III 最終版』對房貸權重 (LTV) 分段變化的影響。評估對資本充足率的潛在衝擊。", output: "監管變更影響分析", notes: "典型的地平線掃描應用" },
+                { id: "4.15", title: "轉型風險：2050 淨零情境", scene: "ESG 風險", content: "分析『2050 淨零排放』對燃油車供應鏈的衝擊。涵蓋碳稅成本、替代效應及擱淺資產識別。", output: "轉型風險情境報告", notes: "跨學科推理（科學+金融）" },
+                { id: "4.16", title: "輿情監測：社群綜合分析", scene: "品牌管理", content: "整合社群評論，生成聲譽日報。分析負面情緒佔比、投訴集中點，建議是否需要公關干預。", output: "聲譽風險輿情日報", notes: "防微杜漸與即時干預" },
+                { id: "4.17", title: "模型風險：驗證文檔撰寫", scene: "模型驗證", content: "撰寫驗證報告中的『數據質量評估』。描述缺失值處理方法，並得出數據可用性結論。", output: "模型驗證標準文檔", notes: "減輕驗證人員文檔工作負擔" },
+                { id: "4.18", title: "地緣政治：貿易戰傳導分析", scene: "宏觀分析", content: "分析貿易戰情境下對『電子製造業』的傳導。區分直接成本衝擊與間接供應鏈重組衝擊。", output: "地緣政治傳導分析", notes: "分析非線性衝擊路徑" },
+                { id: "4.19", title: "戰略風險：AI 競爭兵棋", scene: "策略模擬", content: "模擬對手推出『零手續費 AI 理財』。預測客戶流失、收入侵蝕，提出差異化競爭策略。", output: "戰略兵棋推演報告", notes: "利用博弈論量化競爭風險" },
+                { id: "4.20", title: "綜合績效：分行評分卡解讀", scene: "管理溝通", content: "針對分行評分下降撰寫改進通知函。明確分數變化、具體扣分原因及整改計畫提交要求。", output: "管理改進通知函", notes: "自動化中後台管理溝通" }
             ]
         };
 
@@ -302,9 +335,9 @@
                         <span class="badge">${item.scene}</span>
                     </div>
                     
-                    <div class="prompt-content p-4 rounded text-xs md:text-sm text-gray-700 mb-5 flex-grow leading-relaxed">
-                        <div class="font-bold mb-2 brand-red-text opacity-70">提示詞內容：</div>
-                        <div class="prompt-text italic">「${item.content}」</div>
+                    <div class="prompt-content p-4 rounded text-xs md:text-sm text-gray-700 mb-5 flex-grow leading-relaxed framework-detail">
+                        ${categoryId === 'frameworks' ? '' : '<div class="font-bold mb-2 brand-red-text opacity-70">提示內容：</div>'}
+                        <div class="prompt-text ${categoryId === 'frameworks' ? '' : 'italic'}">${categoryId === 'frameworks' ? item.content : '「' + item.content + '」'}</div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 text-xs mb-6 bg-gray-50 p-3 rounded-lg border border-gray-100">
@@ -313,31 +346,30 @@
                             <span class="font-bold text-gray-700">${item.output}</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block mb-1">核心應用 / 合規</span>
+                            <span class="text-gray-400 block mb-1">${categoryId === 'frameworks' ? '核心價值' : '核心應用 / 合規'}</span>
                             <span class="font-bold text-gray-700">${item.notes}</span>
                         </div>
                     </div>
 
                     <button 
-                        onclick="copyToClipboard('${item.content.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" 
+                        onclick="copyToClipboard('${item.content.replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/<br>/g, '\\n')}')" 
                         class="accent-gold-btn w-full text-white font-bold py-3 rounded-xl flex items-center justify-center space-x-2 shadow-sm"
                     >
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                        <span>複製完整提示詞</span>
+                        <span>${categoryId === 'frameworks' ? '複製框架說明' : '複製提示詞'}</span>
                     </button>
                 </div>
             `).join('');
             
-            // 滾動效果
             const yOffset = -120; 
             const y = container.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({top: y, behavior: 'smooth'});
         }
 
-        // 複製功能
         function copyToClipboard(text) {
             const textArea = document.createElement("textarea");
-            textArea.value = text;
+            const plainText = text.replace(/<b>/g, '').replace(/<\/b>/g, '').replace(/『/g, '"').replace(/』/g, '"');
+            textArea.value = plainText;
             textArea.style.position = "fixed";
             textArea.style.left = "-9999px";
             textArea.style.top = "0";
@@ -361,7 +393,7 @@
             }, 3000);
         }
 
-        window.onload = () => switchTab('credit');
+        window.onload = () => switchTab('frameworks');
     </script>
 </body>
 </html>
